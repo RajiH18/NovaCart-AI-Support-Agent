@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaCart AI | Support Dashboard</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="logo">N</div>
+        <div>
+            <h2>NovaCart AI</h2>
+            <small>Support Operations</small>
+        </div>
+    </div>
+
+    <p class="nav-label">WORKSPACE</p>
+
+    <a href="/">AI Assistant</a>
+    <a href="/dashboard" class="active">Support Dashboard</a>
+
+    <div class="sidebar-info">
+        <h4>Human-in-the-loop</h4>
+        <p>Review requests that require human judgment and responsible decision-making.</p>
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="header">
+        <div>
+            <h2>Support Dashboard</h2>
+            <p>Monitor and manage AI-escalated requests</p>
+        </div>
+
+        <span class="admin">Support Staff · Demo</span>
+    </header>
+
+    <section class="content">
+
+        <div class="page-heading">
+            <div>
+                <h1>Support Overview</h1>
+                <p>Track customer requests requiring human assistance.</p>
+            </div>
+
+            <button id="refreshButton" class="primary">
+                Refresh Dashboard
+            </button>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Tickets</span>
+                <h2 id="totalTickets">—</h2>
+                <small>All support requests</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Open Tickets</span>
+                <h2 id="openTickets" class="orange">—</h2>
+                <small>Awaiting review</small>
+            </div>
+
+            <div class="stat-card">
+                <span>In Progress</span>
+                <h2 id="progressTickets" class="blue">—</h2>
+                <small>Under investigation</small>
+            </div>
+
+            <div class="stat-card">
+                <span>High Priority</span>
+                <h2 id="highTickets" class="red">—</h2>
+                <small>Requires attention</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Resolved</span>
+                <h2 id="resolvedTickets" class="green">—</h2>
+                <small>Completed requests</small>
+            </div>
+
+        </div>
+
+        <div class="table-card">
+
+            <div class="table-header">
+                <div>
+                    <h3>Escalated Support Requests</h3>
+                    <p>Review and update customer tickets</p>
+                </div>
+            </div>
+
+            <div class="filters">
+
+                <input
+                    id="searchInput"
+                    placeholder="Search tickets..."
+                    type="search"
+                >
+
+                <select id="priorityFilter">
+                    <option value="all">All priorities</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="all">All statuses</option>
+                    <option value="open">Open</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+
+            </div>
+
+            <p id="notification" role="status"></p>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Customer Request</th>
+                            <th>Escalation Reason</th>
+                            <th>Priority</th>
+                            <th>Created</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ticketTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <footer>
+            NovaCart AI · Human-in-the-loop support system
+        </footer>
+
+    </section>
+
+</main>
+
+</body>
+</html>

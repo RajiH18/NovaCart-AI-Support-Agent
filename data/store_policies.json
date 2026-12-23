@@ -1,0 +1,41 @@
+{
+    "store_name": "NovaCart",
+    "policies": [
+        {
+            "id": "POL001",
+            "title": "Return Policy",
+            "keywords": ["return", "replacement", "exchange"],
+            "content": "Eligible products can be returned within 7 days of delivery. Products must be in their original condition with packaging and accessories."
+        },
+        {
+            "id": "POL002",
+            "title": "Refund Policy",
+            "keywords": ["refund", "money back"],
+            "content": "Approved refunds are processed within 5 to 7 business days after return verification. Refund approval requires human review."
+        },
+        {
+            "id": "POL003",
+            "title": "Shipping Policy",
+            "keywords": ["shipping", "delivery", "dispatch"],
+            "content": "Standard delivery takes 3 to 5 business days. Shipping is free for orders above INR 999."
+        },
+        {
+            "id": "POL004",
+            "title": "Cancellation Policy",
+            "keywords": ["cancel", "cancellation"],
+            "content": "Orders may be eligible for cancellation before shipment. Cancellation requests require confirmation from customer support."
+        },
+        {
+            "id": "POL005",
+            "title": "Warranty Policy",
+            "keywords": ["warranty", "repair", "guarantee"],
+            "content": "Warranty coverage varies by product. Customers should refer to the warranty information in the product catalog."
+        },
+        {
+            "id": "POL006",
+            "title": "Payment Policy",
+            "keywords": ["payment", "upi", "card", "transaction"],
+            "content": "We accept UPI, debit cards, credit cards and net banking. Failed payments, duplicate charges and payment disputes must be escalated to human support."
+        }
+    ]
+}

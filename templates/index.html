@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NovaCart AI | Customer Support</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script src="/static/script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="logo">N</div>
+
+            <div>
+                <h2>NovaCart AI</h2>
+                <small>Support Workspace</small>
+            </div>
+
+        </div>
+
+        <!-- Workspace Navigation -->
+
+        <div class="section-label">WORKSPACE</div>
+
+        <button class="nav active" id="newChat">
+            ＋ New Conversation
+        </button>
+
+        <a href="/dashboard" class="dashboard-link">
+            📊 Support Dashboard
+        </a>
+
+        <!-- Quick Questions -->
+
+        <div class="section-label">QUICK QUESTIONS</div>
+
+        <button class="quick"
+                data-message="Track ORD1001">
+
+            📦 Track my order
+
+        </button>
+
+        <button class="quick"
+                data-message="What is your return policy?">
+
+            ↩ Return policy
+
+        </button>
+
+        <button class="quick"
+                data-message="I need something to listen to music">
+
+            🎧 Find a product
+
+        </button>
+
+        <button class="quick"
+                data-message="I was charged twice">
+
+            💳 Payment issue
+
+        </button>
+
+        <button class="quick"
+                data-message="I want to talk to a human agent">
+
+            👤 Human assistance
+
+        </button>
+
+        <!-- Safety Information -->
+
+        <div class="safety-panel">
+
+            <h4>🛡 Safety-first AI</h4>
+
+            <p>
+                Verified information.
+                Responsible decisions.
+                Human escalation when needed.
+            </p>
+
+        </div>
+
+        <div class="sidebar-footer">
+
+            Powered by GPT-OSS-20B
+
+        </div>
+
+    </aside>
+
+    <!-- Main Workspace -->
+
+    <main class="main">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div>
+
+                <h3>Customer Support Assistant</h3>
+
+                <p>
+                    Intelligent, reliable and responsible
+                </p>
+
+            </div>
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                Online
+
+            </div>
+
+        </header>
+
+        <!-- Chat Messages -->
+
+        <section id="chatMessages" class="messages">
+
+            <!-- Welcome Screen -->
+
+            <div class="welcome" id="welcome">
+
+                <div class="welcome-icon">✦</div>
+
+                <h1>How can we help you?</h1>
+
+                <p>
+                    Get product information, track your orders,
+                    understand store policies or connect with
+                    human support.
+                </p>
+
+                <!-- Feature Cards -->
+
+                <div class="feature-grid">
+
+                    <button class="feature quick"
+                            data-message="Track ORD1001">
+
+                        <span>📦</span>
+
+                        <strong>Track orders</strong>
+
+                        <small>Check your delivery status</small>
+
+                    </button>
+
+                    <button class="feature quick"
+                            data-message="I need something to listen to music">
+
+                        <span>🛍</span>
+
+                        <strong>Explore products</strong>
+
+                        <small>Find what you need</small>
+
+                    </button>
+
+                    <button class="feature quick"
+                            data-message="What is your refund policy?">
+
+                        <span>📋</span>
+
+                        <strong>Store policies</strong>
+
+                        <small>Returns and refunds</small>
+
+                    </button>
+
+                    <button class="feature quick"
+                            data-message="I want to talk to a human agent">
+
+                        <span>🤝</span>
+
+                        <strong>Human support</strong>
+
+                        <small>Get additional assistance</small>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Message Input -->
+
+        <footer class="composer">
+
+            <form id="chatForm" class="input-box">
+
+                <input
+                    id="messageInput"
+                    type="text"
+                    placeholder="Ask NovaCart AI anything..."
+                    maxlength="2000"
+                    autocomplete="off"
+                    aria-label="Enter your support question"
+                    required
+                >
+
+                <button id="sendButton" type="submit">
+
+                    Send ➤
+
+                </button>
+
+            </form>
+
+            <p class="disclaimer">
+
+                AI-powered support · Verified sources ·
+                Responsible escalation
+
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
