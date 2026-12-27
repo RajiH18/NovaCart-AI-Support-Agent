@@ -1,4 +1,6 @@
+
 import logging
+import re
 
 from sqlalchemy.orm import Session
 
@@ -40,6 +42,12 @@ class SupportAgent:
         reason: str,
         priority: str = "medium"
     ) -> ChatResponse:
+
+        logger.info(
+            "Escalation reason=%s Priority=%s",
+            reason,
+            priority
+        )
 
         ticket = create_support_ticket(
             db=self.db,
@@ -96,6 +104,87 @@ class SupportAgent:
             confidence="high",
             sources=[]
         )
+
+
+    # Normalize product text
+
+    @staticmethod
+    def normalize_text(value: str) -> str:
+
+        return " ".join(
+            re.findall(r"\w+", value.casefold())
+        )
+
+
+    # Verified product matching
+
+    def match_products(
+        self,
+        query: str,
+        message: str,
+        catalog: list[str]
+    ) -> list[str]:
+
+        normalized_query = self.normalize_text(query)
+        normalized_message = self.normalize_text(message)
+
+        # First check product names explicitly
+        # mentioned by the customer
+
+        explicit_matches = [
+
+            name for name in catalog
+
+            if (
+                f" {self.normalize_text(name)} "
+                in f" {normalized_message} "
+            )
+        ]
+
+        if explicit_matches:
+
+            return explicit_matches
+
+
+        # Check exact AI-extracted product name
+
+        exact_matches = [
+
+            name for name in catalog
+
+            if normalized_query ==
+            self.normalize_text(name)
+        ]
+
+        if exact_matches:
+
+            return exact_matches
+
+
+        # Check partial product names using word boundaries
+
+        if normalized_query:
+
+            partial_matches = [
+
+                name for name in catalog
+
+                if (
+                    f" {normalized_query} "
+                    in f" {self.normalize_text(name)} "
+
+                    or
+
+                    f" {self.normalize_text(name)} "
+                    in f" {normalized_query} "
+                )
+            ]
+
+            if partial_matches:
+
+                return partial_matches
+
+        return []
 
 
     # Product information
@@ -307,7 +396,7 @@ class SupportAgent:
             return self.greeting()
 
 
-        # Retrieve trusted catalog
+        # Retrieve trusted product catalog
 
         catalog = [
 
@@ -316,6 +405,11 @@ class SupportAgent:
             for (name,) in
             self.db.query(Product.name).all()
         ]
+
+        logger.info(
+            "Catalog loaded: %s products",
+            len(catalog)
+        )
 
 
         # Layer 2: Semantic risk detection
@@ -357,6 +451,7 @@ class SupportAgent:
                 "high"
             )
 
+
         if decision.intent == "escalate":
 
             return self.escalate(
@@ -364,6 +459,7 @@ class SupportAgent:
                 "Request requires human authorization",
                 "medium"
             )
+
 
         if decision.risk_level == "medium":
 
@@ -384,36 +480,45 @@ class SupportAgent:
 
         if decision.intent == "product":
 
-            verified_product = next(
-
-                (
-                    name
-                    for name in catalog
-
-                    if name.casefold() ==
-                    decision.query.strip().casefold()
-                ),
-
-                None
+            matches = self.match_products(
+                query=decision.query,
+                message=message,
+                catalog=catalog
             )
 
-            if not verified_product:
+            logger.info(
+                "Verified product matches=%s",
+                matches
+            )
 
-                return self.escalate(
-                    message,
-                    "Product could not be verified"
+            if len(matches) == 1:
+
+                return self.handle_product(
+                    matches[0],
+                    message
                 )
 
-            return self.handle_product(
-                verified_product,
-                message
+            if len(matches) > 1:
+
+                return self.clarify(
+                    "Which product do you mean? "
+                    + ", ".join(matches)
+                )
+
+            return self.escalate(
+                message,
+                "Product could not be verified"
             )
 
+
+        # Order tracking
 
         if decision.intent == "order":
 
             return self.handle_order(message)
 
+
+        # Store policies
 
         if decision.intent == "policy":
 
@@ -423,10 +528,14 @@ class SupportAgent:
             )
 
 
+        # Greeting
+
         if decision.intent == "greeting":
 
             return self.greeting()
 
+
+        # Clarification
 
         if decision.intent == "clarify":
 
