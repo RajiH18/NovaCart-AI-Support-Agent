@@ -1,3 +1,4 @@
+
 from contextlib import asynccontextmanager
 from typing import Literal
 
@@ -18,11 +19,13 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.config import settings
-from app.database import init_db, engine, get_db
+from app.database import engine, get_db
 from app.schemas import ChatRequest, ChatResponse
 from app.agent.orchestrator import SupportAgent
 
 from app.auth import verify_admin
+
+from data.seed_data import seed_data
 
 from app.services.ticket_service import (
     get_all_tickets,
@@ -36,7 +39,7 @@ from app.services.ticket_service import (
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
-    init_db()
+    seed_data()
 
     yield
 
